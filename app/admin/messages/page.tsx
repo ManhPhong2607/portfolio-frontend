@@ -48,9 +48,9 @@ export default function AdminMessagesPage() {
     }),
   })
 
-  const filtered = (data?.items ?? []).filter(m =>{
+  const filtered = (data?.items ?? []).filter(m => {
     // 1. Lọc theo từ khóa tìm kiếm trước
-    const matchesSearch = 
+    const matchesSearch =
       m.senderName.toLowerCase().includes(search.toLowerCase()) ||
       m.senderEmail.toLowerCase().includes(search.toLowerCase());
 
@@ -181,8 +181,8 @@ export default function AdminMessagesPage() {
                 {/* Đã thêm sự kiện onClick và style hover cho Subject */}
                 <TableCell
                   className={`truncate max-w-md cursor-pointer hover:underline transition-colors ${msg.status === 'Unread'
-                      ? 'font-semibold text-foreground'
-                      : 'font-medium text-foreground/90'
+                    ? 'font-semibold text-foreground'
+                    : 'font-medium text-foreground/90'
                     }`}
                   // className={`truncate max-w-md cursor-pointer hover:underline hover:text-foreground transition-colors ${msg.status === 'Unread' ? 'font-medium text-foreground' : 'text-muted-foreground'}`}
                   onClick={() => openMessage(msg)}
@@ -264,9 +264,9 @@ export default function AdminMessagesPage() {
                 </div>
               </div>
 
-              <div className="text-sm text-foreground whitespace-pre-wrap pt-2">
+              <p className="max-h-[50vh] overflow-y-auto whitespace-pre-wrap text-sm text-foreground">
                 {viewing.body}
-              </div>
+              </p>
 
               <div className="flex gap-3 pt-6">
                 {/* <Button variant="outline" asChild>
