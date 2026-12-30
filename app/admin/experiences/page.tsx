@@ -55,14 +55,14 @@ function formatPeriod(exp: ExperienceDto) {
 export default function AdminExperiencesPage() {
   const qc = useQueryClient()
 
-  const [open, setOpen]         = useState(false)
-  const [editing, setEditing]   = useState<ExperienceDto | null>(null)
+  const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState<ExperienceDto | null>(null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
-  const [form, setForm]         = useState<ExpForm>(EMPTY_FORM)
+  const [form, setForm] = useState<ExpForm>(EMPTY_FORM)
 
   const { data: experiences = [], isLoading } = useQuery({
     queryKey: ['admin-experiences'],
-    queryFn:  adminService.getAdminExperiences,
+    queryFn: adminService.getAdminExperiences,
   })
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ['admin-experiences'] })
@@ -70,14 +70,14 @@ export default function AdminExperiencesPage() {
   const saveMut = useMutation({
     mutationFn: () => {
       const payload = {
-        companyName:    form.companyName,
-        position:       form.position,
+        companyName: form.companyName,
+        position: form.position,
         employmentType: form.employmentType,
-        startDate:      form.startDate,
-        endDate:        form.isCurrent ? undefined : form.endDate || undefined,
-        isCurrent:      form.isCurrent,
-        location:       form.location  || undefined,
-        description:    form.description || undefined,
+        startDate: form.startDate,
+        endDate: form.isCurrent ? undefined : form.endDate || undefined,
+        isCurrent: form.isCurrent,
+        location: form.location || undefined,
+        description: form.description || undefined,
       }
       return editing
         ? adminService.updateExperience(editing.id, payload)
@@ -103,32 +103,32 @@ export default function AdminExperiencesPage() {
   const openEdit = (exp: ExperienceDto) => {
     setEditing(exp);
 
-  // Chỉ lấy 10 ký tự đầu tiên: "2024-11-27T00:00:00Z" -> "2024-11-27"
-  // Cách này KHÔNG qua trình xử lý múi giờ của JS, nên ngày sẽ KHÔNG bị nhảy
+    // Chỉ lấy 10 ký tự đầu tiên: "2024-11-27T00:00:00Z" -> "2024-11-27"
+    // Cách này KHÔNG qua trình xử lý múi giờ của JS, nên ngày sẽ KHÔNG bị nhảy
     const formatDateForInput = (dateString?: string) => {
-       if (!dateString) return '';
-       return dateString.substring(0, 10); 
+      if (!dateString) return '';
+      return dateString.substring(0, 10);
 
-    // setEditing(exp)
-    // // Hàm phụ để format ngày về YYYY-MM-DD theo giờ địa phương
-    // const toLocalDateString = (dateString: string) => {
-    // const d = new Date(dateString);
-    // // Sử dụng 'en-CA' để luôn trả về định dạng YYYY-MM-DD
-    // return d.toLocaleDateString('en-CA');
-  };
+      // setEditing(exp)
+      // // Hàm phụ để format ngày về YYYY-MM-DD theo giờ địa phương
+      // const toLocalDateString = (dateString: string) => {
+      // const d = new Date(dateString);
+      // // Sử dụng 'en-CA' để luôn trả về định dạng YYYY-MM-DD
+      // return d.toLocaleDateString('en-CA');
+    };
     setForm({
-      companyName:    exp.companyName,
-      position:       exp.position,
+      companyName: exp.companyName,
+      position: exp.position,
       employmentType: exp.employmentType,
-      startDate:      formatDateForInput(exp.startDate),
-      endDate:        formatDateForInput(exp.endDate || undefined),
+      startDate: formatDateForInput(exp.startDate),
+      endDate: formatDateForInput(exp.endDate || undefined),
       // startDate:      toLocalDateString(exp.startDate),
       // endDate:        exp.endDate ? toLocalDateString(exp.endDate) : '',
       // startDate:      exp.startDate.split('T')[0],
       // endDate:        exp.endDate ? exp.endDate.split('T')[0] : '',
-      isCurrent:      exp.isCurrent,
-      location:       exp.location    ?? '',
-      description:    exp.description ?? '',
+      isCurrent: exp.isCurrent,
+      location: exp.location ?? '',
+      description: exp.description ?? '',
     });
     setOpen(true)
   }
@@ -198,33 +198,42 @@ export default function AdminExperiencesPage() {
       )}
 
       {/* Dialog */}
+      {/* Dialog */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg">
-          <DialogHeader>
+        <DialogContent className="flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-lg">
+          {/* Header cố định */}
+          <DialogHeader className="border-b border-border px-6 pb-4 pt-6 pr-12">
             <DialogTitle>{editing ? 'Edit Experience' : 'Add Experience'}</DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 py-2">
+          {/* Thân form — chỉ phần này cuộn */}
+          <div className="flex-1 space-y-4 overflow-y-auto px-6 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Company *</Label>
-                <Input value={form.companyName}
+                <Input
+                  value={form.companyName}
                   onChange={e => setForm(f => ({ ...f, companyName: e.target.value }))}
-                  placeholder="Company name" />
+                  placeholder="Company name"
+                />
               </div>
               <div className="space-y-2">
                 <Label>Position *</Label>
-                <Input value={form.position}
+                <Input
+                  value={form.position}
                   onChange={e => setForm(f => ({ ...f, position: e.target.value }))}
-                  placeholder="Your role" />
+                  placeholder="Your role"
+                />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Type</Label>
-                <Select value={form.employmentType}
-                  onValueChange={v => setForm(f => ({ ...f, employmentType: v }))}>
+                <Select
+                  value={form.employmentType}
+                  onValueChange={v => setForm(f => ({ ...f, employmentType: v }))}
+                >
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {EMPLOYMENT_TYPES.map(t => (
@@ -235,23 +244,31 @@ export default function AdminExperiencesPage() {
               </div>
               <div className="space-y-2">
                 <Label>Location</Label>
-                <Input value={form.location}
+                <Input
+                  value={form.location}
                   onChange={e => setForm(f => ({ ...f, location: e.target.value }))}
-                  placeholder="City, Country" />
+                  placeholder="City, Country"
+                />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Start Date *</Label>
-                <Input type="date" value={form.startDate}
-                  onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))} />
+                <Input
+                  type="date"
+                  value={form.startDate}
+                  onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))}
+                />
               </div>
               <div className="space-y-2">
                 <Label>End Date</Label>
-                <Input type="date" value={form.endDate}
+                <Input
+                  type="date"
+                  value={form.endDate}
                   disabled={form.isCurrent}
-                  onChange={e => setForm(f => ({ ...f, endDate: e.target.value }))} />
+                  onChange={e => setForm(f => ({ ...f, endDate: e.target.value }))}
+                />
               </div>
             </div>
 
@@ -265,13 +282,18 @@ export default function AdminExperiencesPage() {
 
             <div className="space-y-2">
               <Label>Description</Label>
-              <Textarea value={form.description} rows={3}
+              <Textarea
+                value={form.description}
+                rows={5}
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                placeholder="Describe your responsibilities..." />
+                placeholder="Describe your responsibilities..."
+                className="max-h-56 resize-y overflow-y-auto"
+              />
             </div>
           </div>
 
-          <DialogFooter>
+          {/* Footer cố định */}
+          <DialogFooter className="border-t border-border px-6 py-4">
             <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
             <Button
               onClick={() => saveMut.mutate()}
